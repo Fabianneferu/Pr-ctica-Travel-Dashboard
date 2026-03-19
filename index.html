@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="light-mode">
+
+  <!-- ===================== OVERLAY SIDEBAR (MÓVIL) ===================== -->
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Menú lateral">
+    <div class="sidebar__logo">
+      <span class="sidebar__logo-icon">✈</span>
+      <span class="sidebar__logo-text">TravelCo</span>
+    </div>
+    <nav class="sidebar__nav">
+      <ul class="sidebar__list">
+        <li class="sidebar__item sidebar__item--active">
+          <a href="#" class="sidebar__link" data-section="dashboard" aria-current="page">
+            <span class="sidebar__icon">🗺</span>
+            <span class="sidebar__label">Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-section="viajes">
+            <span class="sidebar__icon">🧳</span>
+            <span class="sidebar__label">Mis Viajes</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-section="favoritos">
+            <span class="sidebar__icon">❤️</span>
+            <span class="sidebar__label">Favoritos</span>
+          </a>
+        </li>
+        <li class="sidebar__item">
+          <a href="#" class="sidebar__link" data-section="configuracion">
+            <span class="sidebar__icon">⚙️</span>
+            <span class="sidebar__label">Configuración</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="sidebar__footer">
+      <div class="sidebar__user">
+        <div class="sidebar__avatar" aria-hidden="true">A</div>
+        <div class="sidebar__user-info">
+          <span class="sidebar__user-name">Alex Viajero</span>
+          <span class="sidebar__user-role">Premium</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================== WRAPPER PRINCIPAL ===================== -->
+  <div class="app-wrapper" id="appWrapper">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header" role="banner">
+      <div class="header__left">
+        <button class="header__hamburger" id="hamburgerBtn" aria-label="Abrir menú lateral" aria-expanded="false" aria-controls="sidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="header__brand">
+          <span class="header__brand-icon" aria-hidden="true">✈</span>
+          <span class="header__brand-title">Travel Dashboard</span>
+        </div>
+      </div>
+
+      <nav class="header__nav" aria-label="Navegación principal">
+        <ul class="header__nav-list">
+          <li><a href="#" class="header__nav-link header__nav-link--active">Inicio</a></li>
+          <li><a href="#destinos" class="header__nav-link">Destinos</a></li>
+          <li><a href="#estadisticas" class="header__nav-link">Estadísticas</a></li>
+          <li><a href="#" class="header__nav-link">Perfil</a></li>
+        </ul>
+      </nav>
+
+      <div class="header__actions">
+        <button class="header__theme-toggle" id="themeToggle" aria-label="Cambiar modo claro/oscuro">
+          <span class="theme-icon" id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main" role="main">
+
+      <!-- ---- HERO ---- -->
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Descubre el mundo</p>
+          <h1 class="hero__title" id="heroTitle">Tu próxima<br /><em>aventura</em> te espera</h1>
+          <p class="hero__subtitle">Explora los mejores destinos seleccionados para ti.</p>
+        </div>
+        <div class="hero__decoration" aria-hidden="true">
+          <div class="hero__globe">🌍</div>
+        </div>
+      </section>
+
+      <!-- ---- ESTADÍSTICAS ---- -->
+      <section class="stats-section" id="estadisticas" aria-labelledby="statsTitle">
+        <h2 class="section-title" id="statsTitle">Estadísticas</h2>
+        <div class="stats-grid">
+          <div class="stat-card" id="statTotal">
+            <span class="stat-card__icon" aria-hidden="true">🌐</span>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statTotalVal">–</span>
+              <span class="stat-card__label">Destinos disponibles</span>
+            </div>
+          </div>
+          <div class="stat-card" id="statBarato">
+            <span class="stat-card__icon" aria-hidden="true">💰</span>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statBaratoVal">–</span>
+              <span class="stat-card__label">Destino más barato</span>
+            </div>
+          </div>
+          <div class="stat-card" id="statTop">
+            <span class="stat-card__icon" aria-hidden="true">⭐</span>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statTopVal">–</span>
+              <span class="stat-card__label">Mejor valorado</span>
+            </div>
+          </div>
+          <div class="stat-card" id="statPlaya">
+            <span class="stat-card__icon" aria-hidden="true">🏖</span>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statPlayaVal">–</span>
+              <span class="stat-card__label">Destinos de playa</span>
+            </div>
+          </div>
+          <div class="stat-card" id="statCultural">
+            <span class="stat-card__icon" aria-hidden="true">🏛</span>
+            <div class="stat-card__body">
+              <span class="stat-card__value" id="statCulturalVal">–</span>
+              <span class="stat-card__label">Destinos culturales</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- FILTROS ---- -->
+      <section class="filters-section" id="destinos" aria-labelledby="filtersTitle">
+        <h2 class="section-title" id="filtersTitle">Explorar Destinos</h2>
+        <div class="filters">
+          <!-- Búsqueda -->
+          <div class="filters__search-wrap">
+            <label for="searchInput" class="sr-only">Buscar destino</label>
+            <span class="filters__search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="filters__search"
+              placeholder="Buscar ciudad o país…"
+              autocomplete="off"
+              aria-label="Buscar destino por ciudad o país"
+            />
+          </div>
+
+          <!-- Categoría -->
+          <div class="filters__group">
+            <label for="filterCategoria" class="filters__label">Categoría</label>
+            <select id="filterCategoria" class="filters__select" aria-label="Filtrar por categoría">
+              <option value="">Todas</option>
+              <option value="playa">🏖 Playa</option>
+              <option value="montaña">⛰ Montaña</option>
+              <option value="cultural">🏛 Cultural</option>
+              <option value="aventura">🧗 Aventura</option>
+              <option value="ciudad">🏙 Ciudad</option>
+            </select>
+          </div>
+
+          <!-- Precio mín -->
+          <div class="filters__group">
+            <label for="filterPrecioMin" class="filters__label">Precio mín (€)</label>
+            <input type="number" id="filterPrecioMin" class="filters__input" placeholder="0" min="0" aria-label="Precio mínimo en euros" />
+          </div>
+
+          <!-- Precio máx -->
+          <div class="filters__group">
+            <label for="filterPrecioMax" class="filters__label">Precio máx (€)</label>
+            <input type="number" id="filterPrecioMax" class="filters__input" placeholder="9999" min="0" aria-label="Precio máximo en euros" />
+          </div>
+
+          <!-- Estrellas mínimas -->
+          <div class="filters__group">
+            <label for="filterEstrellas" class="filters__label">Estrellas mín.</label>
+            <select id="filterEstrellas" class="filters__select" aria-label="Filtrar por estrellas mínimas">
+              <option value="0">Todas</option>
+              <option value="3">★★★ o más</option>
+              <option value="4">★★★★ o más</option>
+              <option value="5">★★★★★</option>
+            </select>
+          </div>
+
+          <!-- Botón reset -->
+          <button class="filters__reset" id="resetFilters" aria-label="Restablecer todos los filtros">↺ Reset</button>
+        </div>
+
+        <!-- Contador de resultados -->
+        <p class="results-count" id="resultsCount" aria-live="polite"></p>
+      </section>
+
+      <!-- ---- GRID DE TARJETAS ---- -->
+      <section class="cards-section" aria-labelledby="destinos" aria-live="polite">
+        <div class="cards-grid" id="cardsGrid">
+          <!-- Las tarjetas se generan dinámicamente desde main.js -->
+        </div>
+        <div class="no-results" id="noResults" hidden aria-live="polite">
+          <span class="no-results__icon" aria-hidden="true">🗺</span>
+          <p class="no-results__text">No se han encontrado destinos con estos filtros.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer" role="contentinfo">
+      <p class="footer__copy">© <span id="footerYear"></span> TravelCo · Todos los derechos reservados.</p>
+      <p class="footer__tagline">Hecho con ❤️ para viajeros curiosos</p>
+    </footer>
+
+  </div><!-- /app-wrapper -->
+
+  <!-- ===================== MODAL DETALLE ===================== -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal" id="modal">
+      <button class="modal__close" id="modalClose" aria-label="Cerrar detalle del destino">✕</button>
+      <div class="modal__image-wrap">
+        <img src="" alt="" id="modalImage" class="modal__image" />
+        <div class="modal__badge" id="modalCategoria"></div>
+      </div>
+      <div class="modal__body">
+        <div class="modal__header">
+          <div>
+            <h2 class="modal__title" id="modalTitle"></h2>
+            <p class="modal__pais" id="modalPais"></p>
+          </div>
+          <div class="modal__precio-wrap">
+            <span class="modal__precio" id="modalPrecio"></span>
+            <span class="modal__precio-label">por persona</span>
+          </div>
+        </div>
+        <div class="modal__stars" id="modalStars" aria-label="Valoración"></div>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__meta">
+          <div class="modal__meta-item">
+            <span class="modal__meta-icon" aria-hidden="true">🪑</span>
+            <span>Plazas disponibles: <strong id="modalPlazas"></strong></span>
+          </div>
+          <div class="modal__meta-item">
+            <span class="modal__meta-icon" aria-hidden="true">📍</span>
+            <span id="modalLocation"></span>
+          </div>
+        </div>
+        <button class="modal__btn-reservar" id="modalReservar">Reservar ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
