@@ -3,125 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Travel Dashboard</title>
+  <title>TravelDash</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <div class="noise"></div>
-
-  <header class="header">
-    <div class="header__brand">
-      <span class="header__icon">✈</span>
-      <span class="header__title">TravelDash</span>
-    </div>
-    <div class="header__select-wrap">
-      <label for="citySelector" class="header__label">Destí</label>
-      <select id="citySelector" class="header__select">
-        <option value="">— Selecciona ciutat —</option>
-        <option value="barcelona">Barcelona</option>
-        <option value="london">London</option>
-        <option value="paris">Paris</option>
-        <option value="newyork">New York</option>
-        <option value="tokyo">Tokyo</option>
-      </select>
-    </div>
-  </header>
-
-  <main class="main" id="main">
-
-    <div class="placeholder" id="placeholder">
-      <div class="placeholder__globe">🌍</div>
-      <p class="placeholder__text">Selecciona una ciutat per començar</p>
+  <!-- PANTALLA INICIAL: selector visual de ciutats -->
+  <div class="landing" id="landing">
+    <div class="landing__header">
+      <span class="landing__icon">✈</span>
+      <h1 class="landing__title">TravelDash</h1>
+      <p class="landing__sub">On vols anar avui?</p>
     </div>
 
-    <div class="dashboard hidden" id="dashboard">
-
-      <!-- CARD RESUM -->
-      <section class="card card--hero" id="cardResum">
-        <div class="card__tag">Destinació</div>
-        <h1 class="card__city" id="resumCity">—</h1>
-        <p class="card__country" id="resumCountry">—</p>
-        <div class="card__meta">
-          <div class="card__meta-item">
-            <span class="card__meta-label">Temperatura</span>
-            <span class="card__meta-value" id="resumTemp">—</span>
-          </div>
-          <div class="card__meta-item">
-            <span class="card__meta-label">Moneda</span>
-            <span class="card__meta-value" id="resumCurrency">—</span>
-          </div>
+    <div class="city-grid" id="cityGrid">
+      <button class="city-card" data-city="barcelona">
+        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=600&q=80&auto=format&fit=crop" alt="Barcelona" class="city-card__img" />
+        <div class="city-card__overlay">
+          <span class="city-card__flag">🇪🇸</span>
+          <span class="city-card__name">Barcelona</span>
+          <span class="city-card__country">Espanya</span>
         </div>
-      </section>
-
-      <!-- WIDGET TEMPS -->
-      <section class="card card--weather" id="cardWeather">
-        <div class="card__tag">Meteorologia</div>
-        <div class="weather__main">
-          <div class="weather__temp-block">
-            <span class="weather__emoji" id="weatherEmoji">⛅</span>
-            <span class="weather__temp" id="weatherTemp">—</span>
-          </div>
-          <div class="weather__details">
-            <div class="weather__row">
-              <span class="weather__label">Humitat</span>
-              <span class="weather__val" id="weatherHumidity">—</span>
-            </div>
-            <div class="weather__row">
-              <span class="weather__label">Velocitat vent</span>
-              <span class="weather__val" id="weatherWind">—</span>
-            </div>
-            <div class="weather__row">
-              <span class="weather__label">Pluja</span>
-              <span class="weather__val" id="weatherRain">—</span>
-            </div>
-          </div>
+      </button>
+      <button class="city-card" data-city="london">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=600&q=80&auto=format&fit=crop" alt="London" class="city-card__img" />
+        <div class="city-card__overlay">
+          <span class="city-card__flag">🇬🇧</span>
+          <span class="city-card__name">London</span>
+          <span class="city-card__country">Regne Unit</span>
         </div>
-        <div class="weather__rain-bar-wrap">
-          <div class="weather__rain-label">Probabilitat de pluja</div>
-          <div class="weather__rain-bar">
-            <div class="weather__rain-fill" id="rainFill" style="width:0%"></div>
-          </div>
-          <span class="weather__rain-pct" id="rainPct">0%</span>
+      </button>
+      <button class="city-card" data-city="paris">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600&q=80&auto=format&fit=crop" alt="Paris" class="city-card__img" />
+        <div class="city-card__overlay">
+          <span class="city-card__flag">🇫🇷</span>
+          <span class="city-card__name">Paris</span>
+          <span class="city-card__country">França</span>
         </div>
-      </section>
-
-      <!-- WIDGET MONEDA -->
-      <section class="card card--currency" id="cardCurrency">
-        <div class="card__tag">Canvi de moneda</div>
-        <div class="currency__body">
-          <div class="currency__input-group">
-            <label class="currency__label" for="eurAmount">Import en EUR</label>
-            <div class="currency__input-wrap">
-              <span class="currency__symbol">€</span>
-              <input type="number" id="eurAmount" class="currency__input" placeholder="100" min="0" value="100" />
-            </div>
-          </div>
-          <div class="currency__arrow">→</div>
-          <div class="currency__result-group">
-            <span class="currency__result-label" id="currencyLabel">—</span>
-            <span class="currency__result-value" id="currencyResult">—</span>
-            <span class="currency__rate" id="currencyRate">—</span>
-          </div>
+      </button>
+      <button class="city-card" data-city="newyork">
+        <img src="https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=600&q=80&auto=format&fit=crop" alt="New York" class="city-card__img" />
+        <div class="city-card__overlay">
+          <span class="city-card__flag">🇺🇸</span>
+          <span class="city-card__name">New York</span>
+          <span class="city-card__country">Estats Units</span>
         </div>
-        <button class="currency__btn" id="convertBtn">Convertir</button>
-      </section>
-
-      <!-- RECOMANACIÓ -->
-      <section class="card card--tip" id="cardTip">
-        <div class="card__tag">Consell de viatge</div>
-        <p class="tip__message" id="tipMessage">—</p>
-      </section>
-
+      </button>
+      <button class="city-card" data-city="tokyo">
+        <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=600&q=80&auto=format&fit=crop" alt="Tokyo" class="city-card__img" />
+        <div class="city-card__overlay">
+          <span class="city-card__flag">🇯🇵</span>
+          <span class="city-card__name">Tokyo</span>
+          <span class="city-card__country">Japó</span>
+        </div>
+      </button>
     </div>
-  </main>
+  </div>
 
-  <footer class="footer">
-    <p>Dades: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · <a href="https://frankfurter.dev" target="_blank">Frankfurter</a></p>
-  </footer>
+  <!-- DASHBOARD (ocult fins seleccionar) -->
+  <div class="app hidden" id="app">
+    <div class="noise"></div>
+
+    <header class="header">
+      <button class="header__back" id="backBtn">← Tornar</button>
+      <div class="header__brand">
+        <span class="header__icon">✈</span>
+        <span class="header__title">TravelDash</span>
+      </div>
+      <div class="header__select-wrap">
+        <select id="citySelector" class="header__select">
+          <option value="barcelona">Barcelona</option>
+          <option value="london">London</option>
+          <option value="paris">Paris</option>
+          <option value="newyork">New York</option>
+          <option value="tokyo">Tokyo</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- HERO amb foto de fons -->
+    <div class="hero" id="hero">
+      <img src="" alt="" class="hero__img" id="heroImg" />
+      <div class="hero__gradient"></div>
+      <div class="hero__content">
+        <div class="hero__flag" id="heroFlag"></div>
+        <h1 class="hero__city" id="heroCity">—</h1>
+        <p class="hero__country" id="heroCountry">—</p>
+        <div class="hero__pills">
+          <span class="hero__pill" id="heroPillTemp">⏳ —</span>
+          <span class="hero__pill" id="heroPillCurrency">💱 —</span>
+          <span class="hero__pill" id="heroPillRain">🌧 —</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="main">
+      <div class="dashboard" id="dashboard">
+
+        <!-- RESUM -->
+        <section class="card card--info">
+          <div class="card__tag">Sobre la destinació</div>
+          <p class="card__desc" id="resumDesc">—</p>
+        </section>
+
+        <!-- METEOROLOGIA -->
+        <section class="card card--weather">
+          <div class="card__tag">Meteorologia</div>
+          <div class="weather__main">
+            <div class="weather__temp-block">
+              <span class="weather__emoji" id="weatherEmoji">⛅</span>
+              <span class="weather__temp" id="weatherTemp">—</span>
+            </div>
+            <div class="weather__details">
+              <div class="weather__row">
+                <span class="weather__label">Humitat</span>
+                <span class="weather__val" id="weatherHumidity">—</span>
+              </div>
+              <div class="weather__row">
+                <span class="weather__label">Vent</span>
+                <span class="weather__val" id="weatherWind">—</span>
+              </div>
+              <div class="weather__row">
+                <span class="weather__label">Sensació</span>
+                <span class="weather__val" id="weatherFeels">—</span>
+              </div>
+            </div>
+          </div>
+          <div class="weather__rain-bar-wrap">
+            <span class="weather__rain-label">Prob. pluja</span>
+            <div class="weather__rain-bar">
+              <div class="weather__rain-fill" id="rainFill" style="width:0%"></div>
+            </div>
+            <span class="weather__rain-pct" id="rainPct">0%</span>
+          </div>
+          <p class="weather__condition" id="weatherCondition">—</p>
+        </section>
+
+        <!-- CONVERSOR -->
+        <section class="card card--currency">
+          <div class="card__tag">Canvi de moneda</div>
+          <div class="currency__body">
+            <div class="currency__input-group">
+              <label class="currency__label" for="eurAmount">Import en EUR</label>
+              <div class="currency__input-wrap">
+                <span class="currency__symbol">€</span>
+                <input type="number" id="eurAmount" class="currency__input" placeholder="100" min="0" value="100" />
+              </div>
+            </div>
+            <div class="currency__arrow">→</div>
+            <div class="currency__result-group">
+              <span class="currency__result-label" id="currencyLabel">—</span>
+              <span class="currency__result-value" id="currencyResult">—</span>
+              <span class="currency__rate" id="currencyRate">—</span>
+            </div>
+          </div>
+          <button class="currency__btn" id="convertBtn">Convertir</button>
+        </section>
+
+        <!-- CONSELL -->
+        <section class="card card--tip">
+          <div class="card__tag">Consell de viatge</div>
+          <p class="tip__message" id="tipMessage">—</p>
+        </section>
+
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Temps: <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> · Canvi: <a href="https://open.er-api.com" target="_blank">ExchangeRate API</a> · Fotos: <a href="https://unsplash.com" target="_blank">Unsplash</a></p>
+    </footer>
+  </div>
 
   <script src="main.js"></script>
 </body>

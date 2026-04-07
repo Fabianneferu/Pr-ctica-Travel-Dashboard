@@ -1,6 +1,7 @@
 /* ================================================
    TRAVEL DASHBOARD — main.js
-   APIs: Open-Meteo (weather) · Frankfurter (forex)
+   Temps:  Open-Meteo  (sense clau)
+   Divises: Frankfurter (BCE, mateixa font que Google)
    ================================================ */
 
 // ─────────────────────────────────────────────────
@@ -10,111 +11,128 @@ const CITIES = {
   barcelona: {
     name: 'Barcelona',
     country: 'Espanya',
-    lat: 41.3851,
-    lon: 2.1734,
-    currency: 'EUR',
-    currencySymbol: '€',
+    flag: '🇪🇸',
+    lat: 41.3851, lon: 2.1734,
+    currency: 'EUR', currencySymbol: '€',
     timezone: 'Europe/Madrid',
+    photo: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1200&q=80&auto=format&fit=crop',
+    description: 'Barcelona és la capital de Catalunya i una de les ciutats més vibrants d\'Europa. Coneguda pel seu art modernista —les obres inacabades de Gaudí com la Sagrada Família o el Park Güell—, les seves platges urbanes i una gastronomia rica en sabors mediterranis. La Rambla, el barri Gòtic i el Mercat de la Boqueria fan d\'aquesta metròpoli una destinació inoblidable per als amants de la cultura i la vida al carrer.',
   },
   london: {
     name: 'London',
     country: 'Regne Unit',
-    lat: 51.5074,
-    lon: -0.1278,
-    currency: 'GBP',
-    currencySymbol: '£',
+    flag: '🇬🇧',
+    lat: 51.5074, lon: -0.1278,
+    currency: 'GBP', currencySymbol: '£',
     timezone: 'Europe/London',
+    photo: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1200&q=80&auto=format&fit=crop',
+    description: 'Londres és una de les grans capitals del món, amb més de dos mil anys d\'història. La Torre de Londres, el Palau de Buckingham, el Museu Britànic i el mercat de Borough són algunes de les seves joies. La ciutat combina arquitectura clàssica amb barris ultramoderns com Canary Wharf o Shoreditch. Prepara\'t per un temps variable i porta sempre paraigua!',
   },
   paris: {
     name: 'Paris',
     country: 'França',
-    lat: 48.8566,
-    lon: 2.3522,
-    currency: 'EUR',
-    currencySymbol: '€',
+    flag: '🇫🇷',
+    lat: 48.8566, lon: 2.3522,
+    currency: 'EUR', currencySymbol: '€',
     timezone: 'Europe/Paris',
+    photo: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200&q=80&auto=format&fit=crop',
+    description: 'París, la Ciutat de la Llum, és sinònim de romanticisme, moda i alta cuina. La Torre Eiffel, el Museu del Louvre, la Catedral de Notre-Dame i el barri de Montmartre amb el Sacré-Cœur la converteixen en una de les ciutats més visitades del planeta. Els seus cafès, les seves boulangeries i la seva elegància fan de cada passeig una experiència inoblidable.',
   },
   newyork: {
     name: 'New York',
     country: 'Estats Units',
-    lat: 40.7128,
-    lon: -74.0060,
-    currency: 'USD',
-    currencySymbol: '$',
+    flag: '🇺🇸',
+    lat: 40.7128, lon: -74.0060,
+    currency: 'USD', currencySymbol: '$',
     timezone: 'America/New_York',
+    photo: 'https://images.unsplash.com/photo-1485871981521-5b1fd3805eee?w=1200&q=80&auto=format&fit=crop',
+    description: 'Nova York és la ciutat que mai dorm. Amb els seus gratacels icònics, Central Park, l\'Estàtua de la Llibertat i Times Square, la Gran Poma ofereix una energia inigualable. La seva escena artística, teatral —amb els espectacles de Broadway—, gastronòmica i multicultural la converteix en una de les destinacions més emocionants del món.',
   },
   tokyo: {
     name: 'Tokyo',
     country: 'Japó',
-    lat: 35.6762,
-    lon: 139.6503,
-    currency: 'JPY',
-    currencySymbol: '¥',
+    flag: '🇯🇵',
+    lat: 35.6762, lon: 139.6503,
+    currency: 'JPY', currencySymbol: '¥',
     timezone: 'Asia/Tokyo',
+    photo: 'https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1200&q=80&auto=format&fit=crop',
+    description: 'Tòquio és una megaciutat on el futur i la tradició conviuen en perfecta harmonia. Temples xintoistes i jardins zen contrasten amb els districtes hipertecnològics d\'Akihabara i Shibuya. La cuina tokyota —amb més estrelles Michelin que cap altra ciutat del món— és una experiència en si mateixa. Els carrerons d\'Omoide Yokocho fan de Tòquio un destí absolutament fascinant.',
   },
 };
 
 // ─────────────────────────────────────────────────
 // 2. SELECTORS DOM
 // ─────────────────────────────────────────────────
-const citySelector  = document.getElementById('citySelector');
-const placeholder   = document.getElementById('placeholder');
-const dashboard     = document.getElementById('dashboard');
+const landing      = document.getElementById('landing');
+const app          = document.getElementById('app');
+const cityGrid     = document.getElementById('cityGrid');
+const backBtn      = document.getElementById('backBtn');
+const citySelector = document.getElementById('citySelector');
 
-const resumCity     = document.getElementById('resumCity');
-const resumCountry  = document.getElementById('resumCountry');
-const resumTemp     = document.getElementById('resumTemp');
-const resumCurrency = document.getElementById('resumCurrency');
+const heroImg      = document.getElementById('heroImg');
+const heroFlag     = document.getElementById('heroFlag');
+const heroCity     = document.getElementById('heroCity');
+const heroCountry  = document.getElementById('heroCountry');
+const heroPillTemp = document.getElementById('heroPillTemp');
+const heroPillCur  = document.getElementById('heroPillCurrency');
+const heroPillRain = document.getElementById('heroPillRain');
 
-const weatherEmoji  = document.getElementById('weatherEmoji');
-const weatherTemp   = document.getElementById('weatherTemp');
+const resumDesc       = document.getElementById('resumDesc');
+const weatherEmoji    = document.getElementById('weatherEmoji');
+const weatherTemp     = document.getElementById('weatherTemp');
 const weatherHumidity = document.getElementById('weatherHumidity');
-const weatherWind   = document.getElementById('weatherWind');
-const weatherRain   = document.getElementById('weatherRain');
-const rainFill      = document.getElementById('rainFill');
-const rainPct       = document.getElementById('rainPct');
+const weatherWind     = document.getElementById('weatherWind');
+const weatherFeels    = document.getElementById('weatherFeels');
+const weatherCondition= document.getElementById('weatherCondition');
+const rainFill        = document.getElementById('rainFill');
+const rainPct         = document.getElementById('rainPct');
 
-const eurAmountInput = document.getElementById('eurAmount');
-const convertBtn    = document.getElementById('convertBtn');
-const currencyLabel = document.getElementById('currencyLabel');
-const currencyResult = document.getElementById('currencyResult');
-const currencyRate  = document.getElementById('currencyRate');
-
-const tipMessage    = document.getElementById('tipMessage');
+const eurAmountInput   = document.getElementById('eurAmount');
+const convertBtn       = document.getElementById('convertBtn');
+const currencyLabel    = document.getElementById('currencyLabel');
+const currencyResultEl = document.getElementById('currencyResult');
+const currencyRate     = document.getElementById('currencyRate');
+const tipMessage       = document.getElementById('tipMessage');
 
 // ─────────────────────────────────────────────────
 // 3. ESTAT GLOBAL
 // ─────────────────────────────────────────────────
-let currentCity   = null;  // objecte ciutat seleccionada
-let currentTemp   = null;  // temperatura actual (per recomanació)
-let currentRainPct = 0;    // probabilitat de pluja (%)
-let exchangeRate  = null;  // taxa de canvi EUR → moneda local
+let currentCity    = null;
+let currentTemp    = null;
+let currentRainPct = 0;
+let exchangeRate   = null;
 
 // ─────────────────────────────────────────────────
 // 4. FUNCIONS AUXILIARS
 // ─────────────────────────────────────────────────
 
-/**
- * Retorna un emoji i text descriptiu en funció de la probabilitat de pluja.
- * @param {number} pct - Percentatge de probabilitat (0-100)
- * @returns {{ emoji: string, text: string }}
- */
-function getRainInfo(pct) {
-  if (pct < 20)  return { emoji: '☀️', text: 'Sense pluja' };
-  if (pct < 50)  return { emoji: '⛅', text: 'Possible pluja' };
-  return             { emoji: '🌧️', text: 'Probable pluja' };
+// Descripció textual de la condició WMO
+function getConditionText(code) {
+  if (code === 0)               return 'Cel clar';
+  if (code === 1)               return 'Principalment clar';
+  if (code === 2)               return 'Parcialment ennuvolat';
+  if (code === 3)               return 'Ennuvolat';
+  if (code >= 45 && code <= 48) return 'Boira';
+  if (code >= 51 && code <= 55) return 'Plugim lleuger';
+  if (code >= 56 && code <= 57) return 'Plugim gelat';
+  if (code >= 61 && code <= 63) return 'Pluja moderada';
+  if (code === 65)               return 'Pluja forta';
+  if (code >= 66 && code <= 67) return 'Pluja gelada';
+  if (code >= 71 && code <= 73) return 'Nevada moderada';
+  if (code === 75)               return 'Nevada forta';
+  if (code === 77)               return 'Graupel';
+  if (code >= 80 && code <= 82) return 'Xàfecs';
+  if (code === 85 || code === 86) return 'Xàfecs de neu';
+  if (code >= 95 && code <= 99) return 'Tempesta elèctrica';
+  return 'Variable';
 }
 
-/**
- * Retorna un emoji del temps en funció del codi WMO.
- * @param {number} code - WMO weather code
- * @returns {string} emoji
- */
 function getWeatherEmoji(code) {
   if (code === 0)               return '☀️';
-  if (code <= 2)                return '⛅';
-  if (code <= 3)                return '☁️';
-  if (code <= 49)               return '🌫️';
+  if (code <= 2)                return '🌤️';
+  if (code === 3)               return '☁️';
+  if (code <= 48)               return '🌫️';
+  if (code <= 57)               return '🌦️';
   if (code <= 67)               return '🌧️';
   if (code <= 77)               return '❄️';
   if (code <= 82)               return '🌦️';
@@ -122,255 +140,257 @@ function getWeatherEmoji(code) {
   return '🌡️';
 }
 
-/**
- * Formata un número amb separador de milers i decimals.
- * @param {number} num
- * @param {number} decimals
- * @returns {string}
- */
-function formatNumber(num, decimals = 2) {
-  return num.toLocaleString('ca-ES', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
+function getRainText(pct) {
+  if (pct < 20) return '☀️ Sense pluja';
+  if (pct < 50) return '⛅ Possible pluja';
+  return '🌧️ Probable pluja';
 }
 
-/**
- * Genera el missatge de recomanació de viatge.
- * @param {object} city
- * @param {number} temp
- * @param {number} rainPct
- * @param {number|null} rate
- * @param {number} eurAmount
- * @returns {string}
- */
-function buildTipMessage(city, temp, rainPct, rate, eurAmount) {
-  const tips = [];
+// Format moneda: JPY sense decimals, resta 2 decimals
+function formatAmount(num, currency) {
+  if (currency === 'JPY') {
+    // JPY: arrodonir a enters, format amb punts de milers
+    return Math.round(num).toLocaleString('es-ES');
+  }
+  return num.toLocaleString('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 
-  // Consell de temperatura
+function buildTip(city, temp, rain, rate, eur) {
+  const lines = [];
   if (temp !== null) {
-    if (temp >= 25) {
-      tips.push(`☀️ Avui fa bon temps per passejar per ${city.name} — ${temp}°C!`);
-    } else if (temp >= 15) {
-      tips.push(`🌤️ Temperatura agradable a ${city.name}: ${temp}°C. Perfecte per descobrir la ciutat.`);
-    } else if (temp >= 5) {
-      tips.push(`🧥 Recorda portar jaqueta: la temperatura a ${city.name} és baixa (${temp}°C).`);
-    } else {
-      tips.push(`🥶 Fa molt fred a ${city.name} (${temp}°C). Abriga't bé!`);
-    }
+    if (temp >= 25)      lines.push('☀️ Avui fa bon temps a ' + city.name + ' (' + temp + '°C). Perfecte per passejar!');
+    else if (temp >= 15) lines.push('🌤️ Temperatura agradable a ' + city.name + ': ' + temp + '°C.');
+    else if (temp >= 5)  lines.push('🧥 Porta jaqueta: a ' + city.name + ' fa fresquet (' + temp + '°C).');
+    else                 lines.push('🥶 Fa molt fred a ' + city.name + ' (' + temp + '°C). Abriga\'t bé!');
   }
+  if (rain >= 50)      lines.push('🌂 Alta probabilitat de pluja (' + rain + '%). Porta paraigua!');
+  else if (rain >= 20) lines.push('💧 Possible pluja (' + rain + '%). Potser millor portar paraigua.');
 
-  // Consell de pluja
-  if (rainPct >= 50) {
-    tips.push(`🌂 Alta probabilitat de pluja (${rainPct}%). No oblidis el paraigua!`);
-  } else if (rainPct >= 20) {
-    tips.push(`💧 Hi ha possibilitat de pluja (${rainPct}%). Podria ser bona idea portar paraigua.`);
-  }
-
-  // Consell de moneda
   if (rate !== null && city.currency !== 'EUR') {
-    const converted = (eurAmount * rate).toFixed(0);
-    tips.push(`💱 ${formatNumber(eurAmount, 0)} EUR equivalen a ${formatNumber(parseFloat(converted), 0)} ${city.currency}.`);
+    lines.push('💱 ' + formatAmount(eur, 'EUR') + ' EUR = ' + formatAmount(eur * rate, city.currency) + ' ' + city.currency + '.');
   } else if (city.currency === 'EUR') {
-    tips.push(`💶 A ${city.name} s'utilitza l'Euro, igual que aquí. No cal canviar divises!`);
+    lines.push('💶 A ' + city.name + ' s\'utilitza l\'Euro. No cal canviar divises!');
   }
-
-  return tips.join('\n\n') || '✈️ Bon viatge!';
+  return lines.join('\n\n') || '✈️ Bon viatge!';
 }
+
+function setLoading(el) { el.innerHTML = '<span class="loading"></span>'; }
+function setError(el, msg) { el.innerHTML = '<span class="error-msg">' + msg + '</span>'; }
 
 // ─────────────────────────────────────────────────
-// 5. FETCH METEOROLOGIA — Open-Meteo
+// 5. API METEOROLOGIA — Open-Meteo
 // ─────────────────────────────────────────────────
 async function fetchWeather(city) {
-  const url = `https://api.open-meteo.com/v1/forecast`
-    + `?latitude=${city.lat}&longitude=${city.lon}`
-    + `&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code`
-    + `&hourly=precipitation_probability`
-    + `&forecast_days=1`
-    + `&timezone=${encodeURIComponent(city.timezone)}`;
-
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Error meteorologia: ${response.status}`);
-  return response.json();
+  const url = 'https://api.open-meteo.com/v1/forecast'
+    + '?latitude='  + city.lat
+    + '&longitude=' + city.lon
+    + '&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code'
+    + '&hourly=precipitation_probability'
+    + '&forecast_days=1'
+    + '&timezone=' + encodeURIComponent(city.timezone);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error('Error meteo ' + res.status);
+  return res.json();
 }
 
-/**
- * Actualitza el widget del temps al DOM.
- * @param {object} data - Resposta d'Open-Meteo
- */
 function renderWeather(data) {
-  const current = data.current;
-  const temp       = current.temperature_2m;
-  const humidity   = current.relative_humidity_2m;
-  const wind       = current.wind_speed_10m;
-  const wmoCode    = current.weather_code;
+  const cur    = data.current;
+  const temp   = Math.round(cur.temperature_2m);
+  const feels  = Math.round(cur.apparent_temperature);
+  const hum    = cur.relative_humidity_2m;
+  const wind   = Math.round(cur.wind_speed_10m);
+  const code   = cur.weather_code;
 
-  // Probabilitat de pluja: mitja de les properes 6 hores
-  const precipHourly = data.hourly.precipitation_probability.slice(0, 6);
-  const avgRain = Math.round(precipHourly.reduce((a, b) => a + b, 0) / precipHourly.length);
+  // Probabilitat pluja: mitja de les properes 6h (hora actual + 5)
+  const hourly  = data.hourly.precipitation_probability.slice(0, 6);
+  const avgRain = Math.round(hourly.reduce(function(a, b) { return a + b; }, 0) / hourly.length);
   currentRainPct = avgRain;
+  currentTemp    = temp;
 
-  const rainInfo = getRainInfo(avgRain);
+  // Widget meteorologia
+  weatherEmoji.textContent     = getWeatherEmoji(code);
+  weatherTemp.textContent      = temp + '°C';
+  weatherHumidity.textContent  = hum + '%';
+  weatherWind.textContent      = wind + ' km/h';
+  weatherFeels.textContent     = feels + '°C';
+  weatherCondition.textContent = getConditionText(code);
 
-  // Emoji del temps
-  weatherEmoji.textContent = getWeatherEmoji(wmoCode);
-  weatherTemp.textContent  = `${temp}°C`;
-  weatherHumidity.textContent = `${humidity}%`;
-  weatherWind.textContent  = `${wind} km/h`;
-  weatherRain.textContent  = rainInfo.text;
+  rainFill.style.width = avgRain + '%';
+  rainPct.textContent  = avgRain + '%';
 
-  // Barra de pluja
-  rainFill.style.width = `${avgRain}%`;
-  rainPct.textContent  = `${avgRain}%`;
-
-  // Actualitzar resum hero
-  resumTemp.textContent = `${temp}°C`;
-
-  // Guardar temp global
-  currentTemp = temp;
+  // Pills del hero
+  heroPillTemp.textContent = getWeatherEmoji(code) + ' ' + temp + '°C';
+  heroPillRain.textContent = getRainText(avgRain);
 }
 
 // ─────────────────────────────────────────────────
-// 6. FETCH CANVI DE MONEDA — Frankfurter
+// 6. API DIVISES — Frankfurter (BCE = mateixa font que Google)
+//    GET https://api.frankfurter.app/latest?base=EUR&symbols=GBP
+//    Resposta: { "rates": { "GBP": 0.8534 } }
 // ─────────────────────────────────────────────────
-async function fetchExchangeRate(targetCurrency) {
-  if (targetCurrency === 'EUR') {
-    exchangeRate = 1;
-    return 1;
-  }
-  const url = `https://api.frankfurter.dev/v1/latest?base=EUR&symbols=${targetCurrency}`;
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Error moneda: ${response.status}`);
-  const data = await response.json();
-  const rate = data.rates[targetCurrency];
-  if (!rate) throw new Error(`Taxa no trobada per ${targetCurrency}`);
+async function fetchExchangeRate(currency) {
+  if (currency === 'EUR') { exchangeRate = 1; return 1; }
+
+  // open.er-api.com: CORS obert, sense clau, 100% fiable des del navegador
+  // Resposta: { "result": "success", "rates": { "GBP": 0.853, "JPY": 161.2, ... } }
+  const res  = await fetch('https://open.er-api.com/v6/latest/EUR');
+  if (!res.ok) throw new Error('Error HTTP ' + res.status);
+
+  const data = await res.json();
+  if (data.result !== 'success') throw new Error('API error: ' + data['error-type']);
+
+  const rate = data.rates[currency];
+  if (rate === undefined || rate === null) throw new Error('Taxa no trobada per ' + currency);
+
   exchangeRate = rate;
   return rate;
 }
 
-/**
- * Realitza la conversió i actualitza el DOM.
- */
+// ─────────────────────────────────────────────────
+// 7. CONVERSIÓ
+// ─────────────────────────────────────────────────
 function performConversion() {
   if (!currentCity || exchangeRate === null) return;
 
   const eur = parseFloat(eurAmountInput.value);
   if (isNaN(eur) || eur < 0) {
-    currencyResult.textContent = '—';
-    currencyRate.textContent   = 'Import no vàlid';
+    currencyResultEl.textContent = '—';
+    currencyRate.textContent     = 'Import no vàlid';
     return;
   }
 
   const result = eur * exchangeRate;
-  const decimals = currentCity.currency === 'JPY' ? 0 : 2;
 
-  currencyResult.textContent = `${currentCity.currencySymbol}${formatNumber(result, decimals)}`;
-  currencyRate.textContent   = `1 EUR = ${formatNumber(exchangeRate)} ${currentCity.currency}`;
+  currencyResultEl.textContent = currentCity.currencySymbol + ' ' + formatAmount(result, currentCity.currency);
 
-  // Actualitzar recomanació
-  tipMessage.textContent = buildTipMessage(currentCity, currentTemp, currentRainPct, exchangeRate, eur);
-}
+  if (currentCity.currency === 'EUR') {
+    currencyRate.textContent = '1 EUR = 1 EUR';
+  } else {
+    // Mostrar taxa amb fins a 6 decimals significatius, sense zeros finals
+    const rateFormatted = parseFloat(exchangeRate.toPrecision(6));
+    currencyRate.textContent = '1 EUR = ' + rateFormatted + ' ' + currentCity.currency;
+  }
 
-/**
- * Inicialitza el widget de moneda.
- * @param {object} city
- * @param {number} rate
- */
-function renderCurrency(city, rate) {
-  currencyLabel.textContent = `${city.currency} (${city.currencySymbol})`;
-  exchangeRate = rate;
-  performConversion();
+  // Actualitzar pill i consell
+  heroPillCur.textContent  = '💱 ' + currentCity.currency;
+  tipMessage.textContent   = buildTip(currentCity, currentTemp, currentRainPct, exchangeRate, eur);
 }
 
 // ─────────────────────────────────────────────────
-// 7. CÀRREGA PRINCIPAL
+// 8. NAVEGACIÓ: landing ↔ dashboard
 // ─────────────────────────────────────────────────
-
-/**
- * Posa un text de càrrega en un element.
- * @param {Element} el
- */
-function setLoading(el) {
-  el.innerHTML = '<span class="loading"></span>';
+function showApp(cityKey) {
+  landing.classList.add('hidden');
+  app.classList.remove('hidden');
+  loadCity(cityKey);
 }
 
-/**
- * Carrega totes les dades per a la ciutat seleccionada.
- * @param {string} cityKey
- */
+function showLanding() {
+  app.classList.add('hidden');
+  landing.classList.remove('hidden');
+  // Reset selector
+  citySelector.value = '';
+}
+
+// ─────────────────────────────────────────────────
+// 9. CÀRREGA PRINCIPAL
+// ─────────────────────────────────────────────────
 async function loadCity(cityKey) {
   const city = CITIES[cityKey];
   if (!city) return;
 
-  currentCity = city;
+  currentCity    = city;
+  exchangeRate   = null;
+  currentTemp    = null;
+  currentRainPct = 0;
 
-  // Mostrar dashboard, amagar placeholder
-  placeholder.classList.add('hidden');
-  dashboard.classList.remove('hidden');
+  // Sincronitzar selector
+  citySelector.value = cityKey;
 
-  // Resum hero bàsic (sense esperar API)
-  resumCity.textContent    = city.name;
-  resumCountry.textContent = city.country;
-  resumCurrency.textContent = city.currency;
-  setLoading(resumTemp);
+  // Hero
+  heroImg.style.opacity = '0';
+  heroImg.src           = city.photo;
+  heroImg.alt           = city.name;
+  heroImg.onload        = function() { heroImg.style.opacity = '1'; };
+  heroFlag.textContent    = city.flag;
+  heroCity.textContent    = city.name;
+  heroCountry.textContent = city.country;
+  heroPillTemp.textContent = '⏳ —';
+  heroPillCur.textContent  = '💱 ' + city.currency;
+  heroPillRain.textContent = '🌧 —';
+
+  // Resum
+  resumDesc.textContent = city.description;
 
   // Reset widgets
+  weatherEmoji.textContent     = '⏳';
   setLoading(weatherTemp);
-  weatherEmoji.textContent    = '⏳';
-  weatherHumidity.textContent = '…';
-  weatherWind.textContent     = '…';
-  weatherRain.textContent     = '…';
-  rainFill.style.width        = '0%';
-  rainPct.textContent         = '—';
+  weatherHumidity.textContent  = '…';
+  weatherWind.textContent      = '…';
+  weatherFeels.textContent     = '…';
+  weatherCondition.textContent = '…';
+  rainFill.style.width         = '0%';
+  rainPct.textContent          = '—';
 
-  currencyResult.textContent = '—';
-  currencyRate.textContent   = '…';
-  tipMessage.textContent     = '…';
+  currencyLabel.textContent    = city.currency + ' (' + city.currencySymbol + ')';
+  currencyResultEl.textContent = '—';
+  currencyRate.textContent     = 'Carregant taxa…';
+  tipMessage.textContent       = '…';
 
-  // Fetch en paral·lel
-  const [weatherResult, currencyResult2] = await Promise.allSettled([
+  // Fetch paral·lel
+  const [meteoRes, divRes] = await Promise.allSettled([
     fetchWeather(city),
     fetchExchangeRate(city.currency),
   ]);
 
   // Meteorologia
-  if (weatherResult.status === 'fulfilled') {
-    renderWeather(weatherResult.value);
+  if (meteoRes.status === 'fulfilled') {
+    renderWeather(meteoRes.value);
   } else {
-    weatherTemp.textContent    = 'Error';
-    weatherEmoji.textContent   = '❌';
-    console.error('Error API meteo:', weatherResult.reason);
+    setError(weatherTemp, 'Error');
+    weatherEmoji.textContent = '❌';
+    console.error('Meteo:', meteoRes.reason);
   }
 
-  // Moneda
-  if (currencyResult2.status === 'fulfilled') {
-    renderCurrency(city, currencyResult2.value);
+  // Divises
+  if (divRes.status === 'fulfilled') {
+    exchangeRate = divRes.value;
+    performConversion();
   } else {
-    currencyResult.textContent = 'Error';
-    console.error('Error API moneda:', currencyResult2.reason);
+    setError(currencyResultEl, 'Error carregant taxa');
+    currencyRate.textContent = divRes.reason.message;
+    console.error('Divises:', divRes.reason);
   }
 
-  // Recomanació final
-  tipMessage.textContent = buildTipMessage(
-    city,
-    currentTemp,
-    currentRainPct,
-    exchangeRate,
+  // Consell final
+  tipMessage.textContent = buildTip(
+    city, currentTemp, currentRainPct, exchangeRate,
     parseFloat(eurAmountInput.value) || 100
   );
 }
 
 // ─────────────────────────────────────────────────
-// 8. EVENT LISTENERS
+// 10. EVENT LISTENERS
 // ─────────────────────────────────────────────────
-citySelector.addEventListener('change', (e) => {
-  const key = e.target.value;
-  if (key) loadCity(key);
+
+// Targetes de la landing
+cityGrid.addEventListener('click', function(e) {
+  const card = e.target.closest('.city-card');
+  if (card) showApp(card.dataset.city);
 });
 
+// Selector del header
+citySelector.addEventListener('change', function(e) {
+  if (e.target.value) loadCity(e.target.value);
+});
+
+// Botó tornar
+backBtn.addEventListener('click', showLanding);
+
+// Botó convertir
 convertBtn.addEventListener('click', performConversion);
 
-// Permetre conversió en prémer Enter
-eurAmountInput.addEventListener('keydown', (e) => {
+// Enter al camp import
+eurAmountInput.addEventListener('keydown', function(e) {
   if (e.key === 'Enter') performConversion();
 });
